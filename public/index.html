@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МедФарм+ | Онлайн аптека</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0A6847;
+            --primary-dark: #085539;
+            --primary-light: #E8F5F0;
+            --accent: #FF6B35;
+            --background: #FAFBFC;
+            --surface: #FFFFFF;
+            --text: #1A2B3C;
+            --text-secondary: #64748B;
+            --border: #E2E8F0;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .header-top {
+            background: var(--primary);
+            color: white;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-family: 'Source Serif 4', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), #0D8A5F);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 10px 16px;
+            width: 300px;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .search-bar input {
+            border: none;
+            background: none;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .icon-btn {
+            position: relative;
+            background: none;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            color: var(--text);
+            font-size: 20px;
+            transition: all 0.2s;
+            border-radius: 10px;
+        }
+
+        .icon-btn:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: var(--accent);
+            color: white;
+            border-radius: 10px;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(10, 104, 71, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--background);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+        }
+
+        /* Auth Page */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, #0D8A5F 100%);
+            padding: 40px 20px;
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: scaleIn 0.4s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .auth-logo .logo-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            font-size: 32px;
+        }
+
+        .auth-logo h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 32px;
+            color: var(--primary);
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+            background: var(--background);
+            padding: 6px;
+            border-radius: 12px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 15px;
+        }
+
+        .auth-tab.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.2s;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(10, 104, 71, 0.3);
+        }
+
+        .error-message {
+            background: #FEE2E2;
+            color: #991B1B;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0D8A5F 100%);
+            color: white;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 32px;
+            animation: fadeInUp 0.6s ease-out 0.2s backwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 0.6s ease-out 0.4s backwards;
+        }
+
+        .hero-image {
+            animation: fadeIn 0.8s ease-out 0.3s backwards;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+            animation: fadeInUp 0.6s ease-out 0.6s backwards;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        /* Section */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Source Serif 4', serif;
+            font-size: 42px;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        /* Product Grid */
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 12px;
+        }
+
+        .pill {
+            padding: 10px 20px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .pill:hover, .pill.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: var(--background);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--success);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* AI Assistant */
+        .ai-assistant-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #FF8C5F);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        .ai-assistant-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 32px rgba(255, 107, 53, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 8px 24px rgba(255, 107, 53, 0.4); }
+            50% { box-shadow: 0 8px 32px rgba(255, 107, 53, 0.6), 0 0 0 8px rgba(255, 107, 53, 0.1); }
+        }
+
+        .ai-chat {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .ai-chat.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ai-chat-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--accent), #FF8C5F);
+            color: white;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-chat-header h3 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .close-chat:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .ai-chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .message.ai {
+            background: var(--primary-light);
+            color: var(--text);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .ai-chat-input {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 12px;
+        }
+
+        .ai-chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .ai-chat-input input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 1200px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        /* Cart */
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: var(--background);
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .cart-summary {
+            background: var(--primary-light);
+            padding: 24px;
+            border-radius: 12px;
+            margin-top: 24px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .summary-row.total {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            padding-top: 12px;
+            border-top: 2px solid var(--primary);
+            margin-top: 12px;
+        }
+
+        /* Admin Panel */
+        .admin-sidebar {
+            width: 250px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 24px;
+            height: calc(100vh - 73px);
+            position: fixed;
+            left: 0;
+            top: 73px;
+        }
+
+        .admin-menu {
+            list-style: none;
+        }
+
+        .admin-menu li {
+            margin-bottom: 8px;
+        }
+
+        .admin-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.2s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .admin-menu a:hover, .admin-menu a.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .admin-content {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 12px 0 8px 0;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .table thead {
+            background: var(--background);
+        }
+
+        .table th, .table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table th {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-badge.pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-badge.completed {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .status-badge.cancelled {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 60px 0 24px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .ai-chat {
+                width: calc(100% - 48px);
+                right: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Page -->
+    <div id="authPage" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-logo">
+                <div class="logo-icon">⚕️</div>
+                <h1>МедФарм+</h1>
+                <p style="color: var(--text-secondary); margin-top: 8px;">Ваша надёжная онлайн аптека</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Вход</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Регистрация</button>
+            </div>
+
+            <div class="error-message" id="authError"></div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="example@mail.com">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="submit-btn">Войти</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Имя</label>
+                    <input type="text" name="name" required placeholder="Ваше имя">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" required placeholder="example@mail.com">
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" name="phone" required placeholder="+7 (777) 123-45-67">
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="submit-btn">Зарегистрироваться</button>
+            </form>
+
+            <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--text-secondary); font-size: 14px;">
+                <p style="margin-bottom: 8px;">Тестовые аккаунты:</p>
+                <p><strong>Админ:</strong> admin@medfarm.kz / admin123</p>
+                <p><strong>Юзер:</strong> user@example.com / user123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (hidden initially) -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <div class="header-top">
+            <div class="container">
+                <div>📞 +7 (727) 123-45-67 | Круглосуточная доставка</div>
+                <div id="userGreeting">Добро пожаловать!</div>
+            </div>
+        </div>
+        
+        <header>
+            <nav class="container">
+                <div class="logo" onclick="showPage('home')">
+                    <div class="logo-icon">⚕️</div>
+                    МедФарм+
+                </div>
+                
+                <div class="nav-links">
+                    <a onclick="showPage('home')">Главная</a>
+                    <a onclick="showPage('catalog')">Каталог</a>
+                    <a onclick="showPage('about')">О нас</a>
+                    <a onclick="showPage('contacts')">Контакты</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <div class="search-bar">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Поиск лекарств..." id="searchInput">
+                    </div>
+                    <button class="icon-btn" onclick="openCart()">
+                        🛒
+                        <span class="badge" id="cartBadge">0</span>
+                    </button>
+                    <button class="icon-btn" onclick="logout()">
+                        🚪
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main id="mainContent">
+            <!-- Home Page -->
+            <div id="homePage">
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="container">
+                        <div class="hero-content">
+                            <div>
+                                <h1>Ваше здоровье — наш приоритет</h1>
+                                <p>Широкий выбор лекарств и медицинских товаров с доставкой по всему Казахстану. Консультация с AI-ассистентом 24/7.</p>
+                                <div class="hero-actions">
+                                    <button class="btn btn-primary" onclick="showPage('catalog')">Каталог товаров</button>
+                                    <button class="btn btn-secondary" style="background: rgba(255,255,255,0.2); color: white; border: none;" onclick="openAIChat()">
+                                        🤖 Консультация AI
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="hero-image">
+                                <div style="font-size: 200px; opacity: 0.2;">💊</div>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-features">
+                            <div class="feature-card">
+                                <div class="feature-icon">🚀</div>
+                                <h3>Быстрая доставка</h3>
+                                <p>Доставим ваш заказ за 1-2 часа по Астане</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">✅</div>
+                                <h3>Только оригиналы</h3>
+                                <p>Все лекарства сертифицированы и проверены</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">🤖</div>
+                                <h3>AI Консультант</h3>
+                                <p>Умный помощник подберёт нужные лекарства</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Popular Products -->
+                <section>
+                    <div class="container">
+                        <div class="section-header">
+                            <h2>Популярные товары</h2>
+                            <p>Самые востребованные лекарства и товары для здоровья</p>
+                        </div>
+                        
+                        <div class="products-grid" id="homeProducts"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Catalog Page -->
+            <div id="catalogPage" class="hidden" style="padding: 60px 0;">
+                <div class="container">
+                    <div class="products-header">
+                        <div>
+                            <h2 style="font-family: 'Source Serif 4', serif; font-size: 36px; margin-bottom: 12px;">Каталог товаров</h2>
+                            <p style="color: var(--text-secondary);">Найдите всё необходимое для вашего здоровья</p>
+                        </div>
+                        <div class="filter-pills">
+                            <button class="pill active" onclick="filterCategory('all')">Все товары</button>
+                            <button class="pill" onclick="filterCategory('pain')">От боли</button>
+                            <button class="pill" onclick="filterCategory('cold')">От простуды</button>
+                            <button class="pill" onclick="filterCategory('vitamins')">Витамины</button>
+                            <button class="pill" onclick="filterCategory('first-aid')">Первая помощь</button>
+                        </div>
+                    </div>
+                    
+                    <div class="products-grid" id="catalogProducts"></div>
+                </div>
+            </div>
+
+            <!-- Admin Page -->
+            <div id="adminPage" class="hidden">
+                <div class="admin-sidebar">
+                    <h3 style="margin-bottom: 24px; font-size: 18px;">Панель управления</h3>
+                    <ul class="admin-menu">
+                        <li><a class="active" onclick="showAdminSection('dashboard')">📊 Статистика</a></li>
+                        <li><a onclick="showAdminSection('products')">💊 Товары</a></li>
+                        <li><a onclick="showAdminSection('orders')">📦 Заказы</a></li>
+                        <li><a onclick="showAdminSection('add-product')">➕ Добавить товар</a></li>
+                    </ul>
+                </div>
+                
+                <div class="admin-content">
+                    <!-- Dashboard -->
+                    <div id="adminDashboard">
+                        <h2 style="margin-bottom: 32px;">Статистика</h2>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div style="font-size: 24px;">📦</div>
+                                <div class="stat-value" id="totalOrders">0</div>
+                                <div class="stat-label">Всего заказов</div>
+                            </div>
+                            <div class="stat-card">
+                                <div style="font-size: 24px;">💰</div>
+                                <div class="stat-value" id="totalRevenue">0 ₸</div>
+                                <div class="stat-label">Доход</div>
+                            </div>
+                            <div class="stat-card">
+                                <div style="font-size: 24px;">💊</div>
+                                <div class="stat-value" id="totalProducts">0</div>
+                                <div class="stat-label">Товаров</div>
+                            </div>
+                            <div class="stat-card">
+                                <div style="font-size: 24px;">👥</div>
+                                <div class="stat-value" id="totalCustomers">0</div>
+                                <div class="stat-label">Клиентов</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Management -->
+                    <div id="adminProducts" class="hidden">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+                            <h2>Управление товарами</h2>
+                            <button class="btn btn-primary" onclick="showAdminSection('add-product')">➕ Добавить товар</button>
+                        </div>
+                        <div id="adminProductsList"></div>
+                    </div>
+
+                    <!-- Orders Management -->
+                    <div id="adminOrders" class="hidden">
+                        <h2 style="margin-bottom: 32px;">Управление заказами</h2>
+                        <div id="adminOrdersList"></div>
+                    </div>
+
+                    <!-- Add Product Form -->
+                    <div id="adminAddProduct" class="hidden">
+                        <h2 style="margin-bottom: 32px;">Добавить новый товар</h2>
+                        <div style="background: white; padding: 32px; border-radius: 16px; border: 1px solid var(--border); max-width: 600px;">
+                            <form id="addProductForm" onsubmit="handleAddProduct(event)">
+                                <div class="form-group">
+                                    <label>Название товара</label>
+                                    <input type="text" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Описание</label>
+                                    <textarea name="description" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Категория</label>
+                                    <select name="category" required>
+                                        <option value="pain">От боли</option>
+                                        <option value="cold">От простуды</option>
+                                        <option value="vitamins">Витамины</option>
+                                        <option value="first-aid">Первая помощь</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Цена (₸)</label>
+                                    <input type="number" name="price" required min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>Количество на складе</label>
+                                    <input type="number" name="stock" required min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>Иконка (emoji)</label>
+                                    <input type="text" name="icon" placeholder="💊">
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" name="prescription" style="width: auto; margin-right: 8px;">
+                                        Требуется рецепт
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Добавить товар</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <div class="logo" style="color: white; margin-bottom: 20px;">
+                            <div class="logo-icon">⚕️</div>
+                            МедФарм+
+                        </div>
+                        <p style="color: rgba(255,255,255,0.7);">Ваша надёжная онлайн аптека с доставкой по всему Казахстану</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Информация</h3>
+                        <ul>
+                            <li><a href="#">О компании</a></li>
+                            <li><a href="#">Доставка</a></li>
+                            <li><a href="#">Оплата</a></li>
+                            <li><a href="#">Возврат</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Помощь</h3>
+                        <ul>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Контакты</a></li>
+                            <li><a href="#">Поддержка</a></li>
+                            <li><a href="#">AI Консультант</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Контакты</h3>
+                        <ul>
+                            <li>📞 +7 (727) 123-45-67</li>
+                            <li>✉️ info@medfarm.kz</li>
+                            <li>📍 Астана, ул. Кабанбай батыра 42</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    © 2026 МедФарм+. Все права защищены.
+                </div>
+            </div>
+        </footer>
+
+        <!-- AI Assistant Button -->
+        <button class="ai-assistant-btn" onclick="toggleAIChat()">🤖</button>
+
+        <!-- AI Chat -->
+        <div class="ai-chat" id="aiChat">
+            <div class="ai-chat-header">
+                <h3>🤖 AI Консультант</h3>
+                <button class="close-chat" onclick="toggleAIChat()">×</button>
+            </div>
+            <div class="ai-chat-messages" id="chatMessages">
+                <div class="message ai">
+                    Здравствуйте! Я AI-ассистент аптеки МедФарм+. 👋<br><br>
+                    Я помогу вам подобрать нужные лекарства. Расскажите о ваших симптомах или укажите, если у вас есть рецепт от врача.
+                </div>
+            </div>
+            <div class="ai-chat-input">
+                <input type="text" id="chatInput" placeholder="Опишите ваши симптомы...">
+                <button class="btn btn-primary" onclick="sendMessage()">Отправить</button>
+            </div>
+        </div>
+
+        <!-- Cart Modal -->
+        <div class="modal" id="cartModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Корзина</h2>
+                    <button class="close-chat" onclick="closeCart()">×</button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItems"></div>
+                    <div class="cart-summary hidden" id="cartSummary">
+                        <div class="summary-row">
+                            <span>Товары:</span>
+                            <span id="subtotal">0 ₸</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Доставка:</span>
+                            <span>500 ₸</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Итого:</span>
+                            <span id="total">0 ₸</span>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="checkout()">
+                            Оформить заказ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        let authToken = localStorage.getItem('authToken');
+        let currentUser = null;
+        let cart = [];
+        let currentCategory = 'all';
+
+        // Initialize app
+        window.onload = async function() {
+            if (authToken) {
+                try {
+                    await loadCurrentUser();
+                    showMainApp();
+                    await loadProducts();
+                    await loadCart();
+                    updateCartBadge();
+                    if (currentUser.role === 'admin') {
+                        await loadAdminStats();
+                    }
+                } catch (error) {
+                    logout();
+                }
+            }
+        };
+
+        // Auth functions
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            
+            if (tab === 'login') {
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+            
+            hideError();
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: formData.get('email'),
+                        password: formData.get('password')
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    showError(data.error);
+                    return;
+                }
+                
+                authToken = data.token;
+                localStorage.setItem('authToken', authToken);
+                currentUser = data.user;
+                
+                showMainApp();
+                await loadProducts();
+                await loadCart();
+                updateCartBadge();
+                
+                if (currentUser.role === 'admin') {
+                    showPage('admin');
+                    await loadAdminStats();
+                }
+            } catch (error) {
+                showError('Ошибка подключения к серверу');
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            try {
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: formData.get('name'),
+                        email: formData.get('email'),
+                        phone: formData.get('phone'),
+                        password: formData.get('password')
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    showError(data.error);
+                    return;
+                }
+                
+                authToken = data.token;
+                localStorage.setItem('authToken', authToken);
+                currentUser = data.user;
+                
+                showMainApp();
+                await loadProducts();
+                await loadCart();
+                updateCartBadge();
+            } catch (error) {
+                showError('Ошибка подключения к серверу');
+            }
+        }
+
+        async function loadCurrentUser() {
+            const response = await fetch(`${API_URL}/auth/me`, {
+                headers: { 'Authorization': `Bearer ${authToken}` }
+            });
+            
+            if (!response.ok) {
+                throw new Error('Failed to load user');
+            }
+            
+            currentUser = await response.json();
+            document.getElementById('userGreeting').textContent = `Привет, ${currentUser.name}!`;
+        }
+
+        function logout() {
+            authToken = null;
+            currentUser = null;
+            cart = [];
+            localStorage.removeItem('authToken');
+            document.getElementById('authPage').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('authPage').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+        }
+
+        function showError(message) {
+            const errorEl = document.getElementById('authError');
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+        }
+
+        function hideError() {
+            document.getElementById('authError').classList.remove('show');
+        }
+
+        // Page navigation
+        function showPage(page) {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('catalogPage').classList.add('hidden');
+            document.getElementById('adminPage').classList.add('hidden');
+            
+            if (page === 'home') {
+                document.getElementById('homePage').classList.remove('hidden');
+            } else if (page === 'catalog') {
+                document.getElementById('catalogPage').classList.remove('hidden');
+                loadProducts();
+            } else if (page === 'admin' && currentUser.role === 'admin') {
+                document.getElementById('adminPage').classList.remove('hidden');
+                loadAdminStats();
+            }
+        }
+
+        // Products
+        async function loadProducts() {
+            try {
+                const params = new URLSearchParams();
+                if (currentCategory !== 'all') {
+                    params.append('category', currentCategory);
+                }
+                
+                const response = await fetch(`${API_URL}/products?${params}`);
+                const products = await response.json();
+                
+                displayProducts(products);
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+
+        function displayProducts(products) {
+            const homeGrid = document.getElementById('homeProducts');
+            const catalogGrid = document.getElementById('catalogProducts');
+            
+            const productHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <span style="font-size: 64px;">${product.icon}</span>
+                        ${product.stock < 20 ? '<div class="product-badge" style="background: var(--warning);">Осталось мало</div>' : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        ${product.prescription ? '<div style="color: var(--warning); font-size: 12px; margin-top: 8px;">⚠️ Требуется рецепт</div>' : ''}
+                    </div>
+                    <div class="product-meta">
+                        <div class="product-price">${product.price} ₸</div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                                В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            if (homeGrid) homeGrid.innerHTML = productHTML;
+            if (catalogGrid) catalogGrid.innerHTML = productHTML;
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.pill').forEach(pill => pill.classList.remove('active'));
+            event.target.classList.add('active');
+            loadProducts();
+        }
+
+        // Cart functions
+        async function addToCart(productId) {
+            try {
+                await fetch(`${API_URL}/cart`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ productId, quantity: 1 })
+                });
+                
+                await loadCart();
+                updateCartBadge();
+                showNotification('✅ Товар добавлен в корзину');
+            } catch (error) {
+                console.error('Error adding to cart:', error);
+            }
+        }
+
+        async function loadCart() {
+            try {
+                const response = await fetch(`${API_URL}/cart`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                cart = await response.json();
+                updateCartBadge();
+            } catch (error) {
+                console.error('Error loading cart:', error);
+            }
+        }
+
+        function updateCartBadge() {
+            const badge = document.getElementById('cartBadge');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            const cartSummary = document.getElementById('cartSummary');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div style="text-align: center; padding: 60px 0; color: var(--text-secondary);">Корзина пуста</div>';
+                cartSummary.classList.add('hidden');
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">${item.product.icon}</div>
+                        <div class="cart-item-info">
+                            <h4>${item.product.name}</h4>
+                            <div class="cart-item-price">${item.product.price} ₸</div>
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.productId}, -1)">-</button>
+                                <span style="font-weight: 600;">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.productId}, 1)">+</button>
+                                <button class="btn btn-secondary" style="margin-left: auto; padding: 8px 16px;" onclick="removeFromCart(${item.productId})">Удалить</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const subtotal = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+                const total = subtotal + 500;
+                
+                document.getElementById('subtotal').textContent = subtotal + ' ₸';
+                document.getElementById('total').textContent = total + ' ₸';
+                cartSummary.classList.remove('hidden');
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        async function updateQuantity(productId, change) {
+            const item = cart.find(i => i.productId === productId);
+            if (!item) return;
+            
+            const newQuantity = item.quantity + change;
+            
+            if (newQuantity <= 0) {
+                await removeFromCart(productId);
+                return;
+            }
+            
+            try {
+                await fetch(`${API_URL}/cart/${productId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ quantity: newQuantity })
+                });
+                
+                await loadCart();
+                openCart();
+            } catch (error) {
+                console.error('Error updating quantity:', error);
+            }
+        }
+
+        async function removeFromCart(productId) {
+            try {
+                await fetch(`${API_URL}/cart/${productId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                await loadCart();
+                openCart();
+            } catch (error) {
+                console.error('Error removing from cart:', error);
+            }
+        }
+
+        async function checkout() {
+            if (cart.length === 0) return;
+            
+            try {
+                const response = await fetch(`${API_URL}/orders`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        address: 'Астана, ул. Кабанбай батыра 42',
+                        deliveryMethod: 'standard',
+                        paymentMethod: 'card'
+                    })
+                });
+                
+                const order = await response.json();
+                
+                cart = [];
+                await loadCart();
+                updateCartBadge();
+                closeCart();
+                showNotification(`✅ Заказ оформлен! Номер заказа: #${order.id}`);
+                
+                if (currentUser.role === 'admin') {
+                    await loadAdminStats();
+                }
+            } catch (error) {
+                console.error('Error creating order:', error);
+                showNotification('❌ Ошибка при оформлении заказа');
+            }
+        }
+
+        // Admin functions
+        function showAdminSection(section) {
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('adminProducts').classList.add('hidden');
+            document.getElementById('adminOrders').classList.add('hidden');
+            document.getElementById('adminAddProduct').classList.add('hidden');
+            
+            document.querySelectorAll('.admin-menu a').forEach(a => a.classList.remove('active'));
+            
+            if (section === 'dashboard') {
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                loadAdminStats();
+            } else if (section === 'products') {
+                document.getElementById('adminProducts').classList.remove('hidden');
+                loadAdminProducts();
+            } else if (section === 'orders') {
+                document.getElementById('adminOrders').classList.remove('hidden');
+                loadAdminOrders();
+            } else if (section === 'add-product') {
+                document.getElementById('adminAddProduct').classList.remove('hidden');
+            }
+        }
+
+        async function loadAdminStats() {
+            try {
+                const response = await fetch(`${API_URL}/admin/stats`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                const stats = await response.json();
+                
+                document.getElementById('totalOrders').textContent = stats.totalOrders;
+                document.getElementById('totalRevenue').textContent = stats.totalRevenue.toLocaleString('ru-RU') + ' ₸';
+                document.getElementById('totalProducts').textContent = stats.totalProducts;
+                document.getElementById('totalCustomers').textContent = stats.totalCustomers;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        async function loadAdminProducts() {
+            try {
+                const response = await fetch(`${API_URL}/products`);
+                const products = await response.json();
+                
+                const list = document.getElementById('adminProductsList');
+                list.innerHTML = `
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Товар</th>
+                                <th>Категория</th>
+                                <th>Цена</th>
+                                <th>Склад</th>
+                                <th>Рецепт</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${products.map(p => `
+                                <tr>
+                                    <td>#${p.id}</td>
+                                    <td>${p.icon} ${p.name}</td>
+                                    <td>${p.category}</td>
+                                    <td>${p.price} ₸</td>
+                                    <td>${p.stock}</td>
+                                    <td>${p.prescription ? 'Да' : 'Нет'}</td>
+                                    <td>
+                                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">Редактировать</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                console.error('Error loading admin products:', error);
+            }
+        }
+
+        async function loadAdminOrders() {
+            try {
+                const response = await fetch(`${API_URL}/orders`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                const orders = await response.json();
+                
+                const list = document.getElementById('adminOrdersList');
+                
+                if (orders.length === 0) {
+                    list.innerHTML = '<div style="text-align: center; padding: 60px 0; color: var(--text-secondary);">Заказов пока нет</div>';
+                    return;
+                }
+                
+                list.innerHTML = `
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Заказ</th>
+                                <th>Клиент</th>
+                                <th>Дата</th>
+                                <th>Товары</th>
+                                <th>Сумма</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${orders.map(o => `
+                                <tr>
+                                    <td><strong>#${o.id}</strong></td>
+                                    <td>${o.userName || 'Неизвестно'}</td>
+                                    <td>${new Date(o.createdAt).toLocaleString('ru-RU')}</td>
+                                    <td>${o.items.length} шт.</td>
+                                    <td>${o.total} ₸</td>
+                                    <td><span class="status-badge ${o.status}">${o.status === 'pending' ? 'В обработке' : 'Завершён'}</span></td>
+                                    <td>
+                                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="changeOrderStatus(${o.id})">Изменить</button>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                `;
+            } catch (error) {
+                console.error('Error loading orders:', error);
+            }
+        }
+
+        async function changeOrderStatus(orderId) {
+            try {
+                await fetch(`${API_URL}/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ status: 'completed' })
+                });
+                
+                await loadAdminOrders();
+                showNotification('Статус заказа изменён');
+            } catch (error) {
+                console.error('Error changing order status:', error);
+            }
+        }
+
+        async function handleAddProduct(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            try {
+                const response = await fetch(`${API_URL}/products`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        name: formData.get('name'),
+                        description: formData.get('description'),
+                        category: formData.get('category'),
+                        price: parseInt(formData.get('price')),
+                        stock: parseInt(formData.get('stock')),
+                        icon: formData.get('icon') || '💊',
+                        prescription: formData.get('prescription') === 'on'
+                    })
+                });
+                
+                if (response.ok) {
+                    event.target.reset();
+                    showNotification('✅ Товар успешно добавлен!');
+                    showAdminSection('products');
+                }
+            } catch (error) {
+                console.error('Error adding product:', error);
+                showNotification('❌ Ошибка при добавлении товара');
+            }
+        }
+
+        // AI Chat functions
+        function toggleAIChat() {
+            const chat = document.getElementById('aiChat');
+            chat.classList.toggle('active');
+        }
+
+        function openAIChat() {
+            document.getElementById('aiChat').classList.add('active');
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const messagesContainer = document.getElementById('chatMessages');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = message;
+            messagesContainer.appendChild(userMsg);
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            setTimeout(async () => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message ai';
+                aiMsg.textContent = 'На основе ваших симптомов, я могу порекомендовать подходящие лекарства из нашего каталога. Рекомендую также проконсультироваться с врачом для точной диагностики.';
+                messagesContainer.appendChild(aiMsg);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1000);
+        }
+
+        // Notification
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 24px;
+                background: var(--success);
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+                z-index: 10000;
+                animation: slideIn 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Chat input enter key
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chatInput');
+            if (chatInput) {
+                chatInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
