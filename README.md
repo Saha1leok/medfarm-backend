@@ -1,112 +1,189 @@
-# МедФарм+ Онлайн Аптека 🏥
+# 🏥 MedFarm+ Online Pharmacy
 
-Современная онлайн аптека с AI-ассистентом для подбора лекарств по симптомам.
+A modern full-stack online pharmacy platform with an AI assistant for recommending medications based on symptoms.
 
-## 🌟 Основные возможности
+---
 
-### Для пользователей:
-- 🛒 **Каталог товаров** с фильтрацией по категориям
-- 🔍 **Умный поиск** лекарств
-- 🛍️ **Корзина** с управлением количеством
-- 💳 **Оформление заказов** с выбором способа доставки и оплаты
-- 🤖 **AI-ассистент** для подбора лекарств по симптомам
-- 📦 **История заказов**
+## 🌟 Features
 
-### Для администраторов:
-- 📊 **Панель статистики**
-- 📝 **Управление товарами** (добавление, редактирование, удаление)
-- 📦 **Управление заказами**
-- 👥 **Просмотр пользователей**
+### 👤 User Features
+- 🛒 Product catalog with category filtering  
+- 🔍 Smart medication search  
+- 🛍️ Shopping cart with quantity management  
+- 💳 Order checkout (delivery & payment selection)  
+- 🤖 AI assistant for symptom-based recommendations  
+- 📦 Order history  
 
-## 🏗️ Архитектура проекта
+### 👑 Admin Features
+- 📊 Dashboard with statistics  
+- 📝 Product management (create, edit, delete)  
+- 📦 Order management  
+- 👥 User overview  
+
+---
+
+## 🏗️ Project Structure
 
 ```
 medfarm-backend/
-├── models/              # MongoDB модели
-│   ├── User.js         # Модель пользователя
-│   ├── Product.js      # Модель товара
-│   ├── Cart.js         # Модель корзины
-│   └── Order.js        # Модель заказа
-├── routes/             # API маршруты
-│   ├── authRoutes.js   # Авторизация
-│   ├── productRoutes.js # Товары
-│   ├── cartRoutes.js   # Корзина
-│   ├── orderRoutes.js  # Заказы
-│   ├── adminRoutes.js  # Админ панель
-│   └── aiRoutes.js     # AI-ассистент
-├── controllers/        # Бизнес-логика
+├── models/              # MongoDB models
+│   ├── User.js
+│   ├── Product.js
+│   ├── Cart.js
+│   └── Order.js
+├── routes/              # API routes
+│   ├── authRoutes.js
+│   ├── productRoutes.js
+│   ├── cartRoutes.js
+│   ├── orderRoutes.js
+│   ├── adminRoutes.js
+│   └── aiRoutes.js
+├── controllers/         # Business logic
 │   ├── authController.js
 │   ├── productController.js
 │   ├── cartController.js
 │   ├── orderController.js
 │   ├── adminController.js
 │   └── aiController.js
-├── middleware/         # Промежуточные обработчики
-│   ├── auth.js         # Аутентификация и авторизация
-│   └── errorHandler.js # Обработка ошибок
-├── config/             # Конфигурация
-│   └── database.js     # Подключение к БД
-├── utils/              # Утилиты
-│   └── seedDatabase.js # Заполнение тестовыми данными
-├── public/             # Статические файлы (frontend)
+├── middleware/
+│   ├── auth.js
+│   └── errorHandler.js
+├── config/
+│   └── database.js
+├── utils/
+│   └── seedDatabase.js
+├── public/              # Frontend
 │   └── index.html
-├── server.js           # Точка входа
+├── server.js
 ├── package.json
 ├── .env
 └── README.md
 ```
 
-## 🚀 Быстрый старт
+---
 
-### Предварительные требования
-- Node.js (>=14.0.0)
-- MongoDB (локально или MongoDB Atlas)
+## 🚀 Installation & Setup
 
-### Установка
+### 1️⃣ Requirements
 
-1. **Клонируйте репозиторий** (или скопируйте файлы)
+- Node.js (>=14)
+- MongoDB (local or MongoDB Atlas)
 
-2. **Установите зависимости:**
+---
+
+### 2️⃣ Install dependencies
+
 ```bash
 npm install
 ```
 
-3. **Настройте переменные окружения:**
-Создайте файл `.env` на основе `.env.example`:
+---
+
+### 3️⃣ Configure environment variables
+
+Create a `.env` file:
+
 ```
 PORT=3000
 MONGODB_URI=mongodb://localhost:27017/medfarm
 JWT_SECRET=your_secret_key_here
 ```
 
-4. **Запустите MongoDB** (если используете локально):
+---
+
+### 4️⃣ Start MongoDB (if local)
+
 ```bash
 mongod
 ```
 
-5. **Запустите сервер:**
-```bash
-# Режим разработки (с автоперезагрузкой)
-npm run dev
+---
 
-# Продакшн режим
+### 5️⃣ Run the server
+
+Development mode:
+
+```bash
+npm run dev
+```
+
+Production mode:
+
+```bash
 npm start
 ```
 
-6. **Откройте в браузере:**
+---
+
+### 6️⃣ Open in browser
+
 ```
 http://localhost:3000
 ```
 
-## 🔐 Тестовые аккаунты
+---
 
-**Администратор:**
-- Email: `admin@medfarm.kz`
-- Пароль: `admin123`
+## 🔐 Test Accounts
 
-**Пользователь:**
-- Email: `user@example.com`
-- Пароль: `user123`
+### 👑 Admin
+Email: `admin@medfarm.kz`  
+Password: `admin123`
 
+### 👤 User
+Email: `user@example.com`  
+Password: `user123`
 
-**Разработано с ❤️ для МедФарм+**
+---
+
+## 🔧 Tech Stack
+
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- Role-Based Access Control
+- Vanilla JavaScript
+- AI Assistant Integration
+
+---
+
+## 📌 API Endpoints Overview
+
+### Authentication
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+
+### Products
+- `GET /api/products`
+- `POST /api/products` (Admin)
+- `PUT /api/products/:id` (Admin)
+- `DELETE /api/products/:id` (Admin)
+
+### Cart
+- `GET /api/cart`
+- `POST /api/cart`
+- `PUT /api/cart/:productId`
+- `DELETE /api/cart/:productId`
+
+### Orders
+- `POST /api/orders`
+- `GET /api/orders`
+- `PUT /api/orders/:id/status` (Admin)
+
+### Admin
+- `GET /api/admin/stats`
+
+### AI Assistant
+- `POST /api/ai`
+
+---
+
+## ❤️ About
+
+MedFarm+ is designed as a scalable full-stack pharmacy system with clean architecture, secure authentication, and AI-powered assistance.
+
+---
+
+**Developed with ❤️ for MedFarm+**
