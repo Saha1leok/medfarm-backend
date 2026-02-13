@@ -16,7 +16,6 @@ exports.createOrder = async (req, res, next) => {
             return res.status(400).json({ error: 'Адрес доставки обязателен' });
         }
 
-        // Check stock availability
         for (const item of cart.items) {
             if (item.productId.stock < item.quantity) {
                 return res.status(400).json({ 
@@ -46,10 +45,9 @@ exports.createOrder = async (req, res, next) => {
             deliveryMethod: deliveryMethod || 'standard',
             paymentMethod: paymentMethod || 'card',
             paymentStatus: 'pending',
-            status: 'pending'
+            status: 'processing'
         });
 
-        // Decrease stock
         for (const item of cart.items) {
             await Product.findByIdAndUpdate(
                 item.productId._id,
@@ -57,7 +55,6 @@ exports.createOrder = async (req, res, next) => {
             );
         }
 
-        // Clear cart
         await Cart.findOneAndDelete({ userId: req.user.id });
 
         res.status(201).json(newOrder);
@@ -148,14 +145,12 @@ exports.updatePaymentStatus = async (req, res, next) => {
             return res.status(404).json({ error: 'Заказ не найден' });
         }
 
-        // Only order owner or admin can update payment status
         if (req.user.role !== 'admin' && order.userId.toString() !== req.user.id) {
             return res.status(403).json({ error: 'Доступ запрещён' });
         }
 
         order.paymentStatus = paymentStatus;
         
-        // If payment is successful, update order status to processing
         if (paymentStatus === 'paid' && order.status === 'pending') {
             order.status = 'processing';
         }
@@ -176,17 +171,14 @@ exports.cancelOrder = async (req, res, next) => {
             return res.status(404).json({ error: 'Заказ не найден' });
         }
 
-        // Only order owner or admin can cancel
         if (req.user.role !== 'admin' && order.userId.toString() !== req.user.id) {
             return res.status(403).json({ error: 'Доступ запрещён' });
         }
 
-        // Can't cancel completed orders
         if (order.status === 'completed') {
             return res.status(400).json({ error: 'Нельзя отменить выполненный заказ' });
         }
 
-        // Return stock
         for (const item of order.items) {
             await Product.findByIdAndUpdate(
                 item.productId,

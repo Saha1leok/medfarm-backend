@@ -4,7 +4,6 @@ const Product = require('../models/Product');
 
 const seedDatabase = async () => {
     try {
-        // Create admin user if doesn't exist
         const adminExists = await User.findOne({ email: 'admin@medfarm.kz' });
 
         if (!adminExists) {
@@ -29,7 +28,6 @@ const seedDatabase = async () => {
             console.log('✅ Тестовые пользователи созданы');
         }
 
-        // Create sample products if database is empty
         const productsCount = await Product.countDocuments();
 
         if (productsCount === 0) {

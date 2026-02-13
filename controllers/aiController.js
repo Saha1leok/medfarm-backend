@@ -1,6 +1,5 @@
 const Product = require('../models/Product');
 
-// AI Assistant logic for symptom-based recommendations
 exports.getRecommendations = async (req, res, next) => {
     try {
         const { symptoms, hasPrescription } = req.body;
@@ -11,7 +10,6 @@ exports.getRecommendations = async (req, res, next) => {
             });
         }
 
-        // Symptom to category mapping
         const symptomMap = {
             'боль': 'pain',
             'температура': 'cold',
@@ -28,7 +26,6 @@ exports.getRecommendations = async (req, res, next) => {
             'авитаминоз': 'vitamins'
         };
 
-        // Find matching categories
         const categories = new Set();
         const lowerSymptoms = symptoms.map(s => s.toLowerCase());
 
@@ -39,20 +36,17 @@ exports.getRecommendations = async (req, res, next) => {
                 }
             }
         }
-
-        // If no specific category found, recommend general items
+        
         if (categories.size === 0) {
             categories.add('pain');
             categories.add('first-aid');
         }
 
-        // Query products
         const query = {
             category: { $in: Array.from(categories) },
             stock: { $gt: 0 }
         };
 
-        // Filter by prescription if user doesn't have one
         if (!hasPrescription) {
             query.prescription = false;
         }
@@ -61,7 +55,6 @@ exports.getRecommendations = async (req, res, next) => {
             .sort({ stock: -1 })
             .limit(6);
 
-        // Generate response message
         let message = 'На основе ваших симптомов, я рекомендую следующие препараты:\n\n';
         
         if (recommendedProducts.length === 0) {
@@ -84,7 +77,6 @@ exports.getRecommendations = async (req, res, next) => {
     }
 };
 
-// Chat with AI Assistant
 exports.chat = async (req, res, next) => {
     try {
         const { message } = req.body;
@@ -95,15 +87,12 @@ exports.chat = async (req, res, next) => {
 
         const lowerMessage = message.toLowerCase();
 
-        // Simple keyword-based responses
         let response = '';
         let products = [];
 
-        // Check for greetings
         if (lowerMessage.includes('привет') || lowerMessage.includes('здравствуй')) {
             response = 'Здравствуйте! Я AI-ассистент аптеки МедФарм+. 👋\n\nЯ могу помочь вам:\n• Подобрать лекарства по симптомам\n• Найти нужные препараты\n• Ответить на вопросы о наличии товаров\n\nОпишите ваши симптомы или задайте вопрос!';
         }
-        // Check for pain-related keywords
         else if (lowerMessage.includes('боль') || lowerMessage.includes('болит')) {
             products = await Product.find({ 
                 category: 'pain', 
@@ -116,7 +105,6 @@ exports.chat = async (req, res, next) => {
                 response += `${i + 1}. ${p.name} - ${p.price} ₸\n   ${p.description}\n\n`;
             });
         }
-        // Check for cold/flu keywords
         else if (lowerMessage.includes('простуд') || lowerMessage.includes('грипп') || 
                  lowerMessage.includes('температура') || lowerMessage.includes('кашель')) {
             products = await Product.find({ 
@@ -130,7 +118,6 @@ exports.chat = async (req, res, next) => {
                 response += `${i + 1}. ${p.name} - ${p.price} ₸\n   ${p.description}\n\n`;
             });
         }
-        // Check for vitamin keywords
         else if (lowerMessage.includes('витамин') || lowerMessage.includes('слабость') || 
                  lowerMessage.includes('усталость') || lowerMessage.includes('иммунитет')) {
             products = await Product.find({ 
@@ -143,7 +130,6 @@ exports.chat = async (req, res, next) => {
                 response += `${i + 1}. ${p.name} - ${p.price} ₸\n   ${p.description}\n\n`;
             });
         }
-        // Default response
         else {
             response = 'Я не совсем понял ваш вопрос. 🤔\n\nПожалуйста, опишите ваши симптомы подробнее или выберите категорию:\n\n• Боль (головная, зубная, мышечная)\n• Простуда и грипп\n• Витамины и иммунитет\n• Первая помощь\n\nЛибо воспользуйтесь поиском в каталоге товаров!';
         }

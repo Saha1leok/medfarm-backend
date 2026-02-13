@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>МедФарм+ | Онлайн аптека</title>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https:
     <style>
         * {
             margin: 0;
@@ -41,7 +41,7 @@
             padding: 0 24px;
         }
 
-        /* Header */
+        
         header {
             background: var(--surface);
             border-bottom: 1px solid var(--border);
@@ -207,7 +207,7 @@
             background: white;
         }
 
-        /* Auth Page */
+        
         .auth-container {
             min-height: 100vh;
             display: flex;
@@ -356,7 +356,7 @@
             display: block;
         }
 
-        /* Hero Section */
+        
         .hero {
             background: linear-gradient(135deg, var(--primary) 0%, #0D8A5F 100%);
             color: white;
@@ -442,7 +442,7 @@
             margin: 0;
         }
 
-        /* Section */
+        
         section {
             padding: 80px 0;
         }
@@ -464,7 +464,7 @@
             color: var(--text-secondary);
         }
 
-        /* Product Grid */
+        
         .products-header {
             display: flex;
             justify-content: space-between;
@@ -574,7 +574,7 @@
             gap: 8px;
         }
 
-        /* AI Assistant */
+        
         .ai-assistant-btn {
             position: fixed;
             bottom: 24px;
@@ -723,7 +723,7 @@
             border-color: var(--primary);
         }
 
-        /* Modal */
+        
         .modal {
             display: none;
             position: fixed;
@@ -764,7 +764,7 @@
             padding: 24px;
         }
 
-        /* Cart */
+        
         .cart-item {
             display: flex;
             gap: 20px;
@@ -849,7 +849,7 @@
             margin-top: 12px;
         }
 
-        /* Admin Panel */
+        
         .admin-sidebar {
             width: 250px;
             background: white;
@@ -968,7 +968,7 @@
             color: #991B1B;
         }
 
-        /* Animations */
+        
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -985,7 +985,7 @@
             }
         }
 
-        /* Footer */
+        
         footer {
             background: var(--text);
             color: white;
@@ -1035,7 +1035,7 @@
             display: none !important;
         }
 
-        /* Responsive */
+        
         @media (max-width: 768px) {
             .hero-content {
                 grid-template-columns: 1fr;
@@ -1057,7 +1057,7 @@
     </style>
 </head>
 <body>
-    <!-- Auth Page -->
+    
     <div id="authPage" class="auth-container">
         <div class="auth-box">
             <div class="auth-logo">
@@ -1073,7 +1073,7 @@
 
             <div class="error-message" id="authError"></div>
 
-            <!-- Login Form -->
+            
             <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
                 <div class="form-group">
                     <label>Email</label>
@@ -1086,7 +1086,7 @@
                 <button type="submit" class="submit-btn">Войти</button>
             </form>
 
-            <!-- Register Form -->
+            
             <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
                 <div class="form-group">
                     <label>Имя</label>
@@ -1115,9 +1115,9 @@
         </div>
     </div>
 
-    <!-- Main App (hidden initially) -->
+    
     <div id="mainApp" class="hidden">
-        <!-- Header -->
+        
         <div class="header-top">
             <div class="container">
                 <div>📞 +7 (727) 123-45-67 | Круглосуточная доставка</div>
@@ -1142,7 +1142,8 @@
                 <div class="nav-actions">
                     <div class="search-bar">
                         <span>🔍</span>
-                        <input type="text" placeholder="Поиск лекарств..." id="searchInput">
+                        <input type="text" placeholder="Поиск лекарств..." id="searchInput" onkeypress="handleSearchKeyPress(event)">
+                        <button class="icon-btn" onclick="performSearch()" style="padding: 0; background: none; border: none; cursor: pointer;">🔍</button>
                     </div>
                     <button class="icon-btn" onclick="openCart()">
                         🛒
@@ -1155,11 +1156,11 @@
             </nav>
         </header>
 
-        <!-- Main Content -->
+        
         <main id="mainContent">
-            <!-- Home Page -->
+            
             <div id="homePage">
-                <!-- Hero Section -->
+                
                 <section class="hero">
                     <div class="container">
                         <div class="hero-content">
@@ -1198,7 +1199,7 @@
                     </div>
                 </section>
 
-                <!-- Popular Products -->
+                
                 <section>
                     <div class="container">
                         <div class="section-header">
@@ -1211,7 +1212,7 @@
                 </section>
             </div>
 
-            <!-- Catalog Page -->
+            
             <div id="catalogPage" class="hidden" style="padding: 60px 0;">
                 <div class="container">
                     <div class="products-header">
@@ -1220,11 +1221,11 @@
                             <p style="color: var(--text-secondary);">Найдите всё необходимое для вашего здоровья</p>
                         </div>
                         <div class="filter-pills">
-                            <button class="pill active" onclick="filterCategory('all')">Все товары</button>
-                            <button class="pill" onclick="filterCategory('pain')">От боли</button>
-                            <button class="pill" onclick="filterCategory('cold')">От простуды</button>
-                            <button class="pill" onclick="filterCategory('vitamins')">Витамины</button>
-                            <button class="pill" onclick="filterCategory('first-aid')">Первая помощь</button>
+                            <button class="pill active" onclick="filterCategory('all', this)">Все товары</button>
+                            <button class="pill" onclick="filterCategory('pain', this)">От боли</button>
+                            <button class="pill" onclick="filterCategory('cold', this)">От простуды</button>
+                            <button class="pill" onclick="filterCategory('vitamins', this)">Витамины</button>
+                            <button class="pill" onclick="filterCategory('first-aid', this)">Первая помощь</button>
                         </div>
                     </div>
                     
@@ -1232,7 +1233,66 @@
                 </div>
             </div>
 
-            <!-- Admin Page -->
+            
+            <div id="aboutPage" class="hidden" style="padding: 60px 0;">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>О нас</h2>
+                        <p>МедФарм+ - ваша надёжная онлайн аптека</p>
+                    </div>
+                    <div style="max-width: 800px; margin: 0 auto;">
+                        <div style="background: white; padding: 40px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px;">
+                            <h3 style="margin-bottom: 16px; color: var(--primary);">Наша миссия</h3>
+                            <p style="line-height: 1.8; color: var(--text-secondary);">
+                                МедФарм+ - это современная онлайн аптека, которая предоставляет широкий ассортимент лекарственных препаратов и медицинских товаров с доставкой по всему Казахстану. Мы заботимся о здоровье наших клиентов и предлагаем только сертифицированные товары от проверенных производителей.
+                            </p>
+                        </div>
+                        <div style="background: white; padding: 40px; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 24px;">
+                            <h3 style="margin-bottom: 16px; color: var(--primary);">Почему выбирают нас?</h3>
+                            <ul style="line-height: 2; color: var(--text-secondary);">
+                                <li>✅ Только оригинальные препараты</li>
+                                <li>✅ Быстрая доставка по Астане (1-2 часа)</li>
+                                <li>✅ Круглосуточная поддержка</li>
+                                <li>✅ AI-консультант для подбора лекарств</li>
+                                <li>✅ Удобная система заказов</li>
+                                <li>✅ Выгодные цены</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div id="contactsPage" class="hidden" style="padding: 60px 0;">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Контакты</h2>
+                        <p>Свяжитесь с нами любым удобным способом</p>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto;">
+                        <div style="background: white; padding: 32px; border-radius: 16px; border: 1px solid var(--border); text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 16px;">📞</div>
+                            <h3 style="margin-bottom: 12px;">Телефон</h3>
+                            <p style="color: var(--text-secondary);">+7 (727) 123-45-67</p>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin-top: 8px;">Круглосуточно</p>
+                        </div>
+                        <div style="background: white; padding: 32px; border-radius: 16px; border: 1px solid var(--border); text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 16px;">✉️</div>
+                            <h3 style="margin-bottom: 12px;">Email</h3>
+                            <p style="color: var(--text-secondary);">info@medfarm.kz</p>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin-top: 8px;">Ответим в течение часа</p>
+                        </div>
+                        <div style="background: white; padding: 32px; border-radius: 16px; border: 1px solid var(--border); text-align: center;">
+                            <div style="font-size: 48px; margin-bottom: 16px;">📍</div>
+                            <h3 style="margin-bottom: 12px;">Адрес</h3>
+                            <p style="color: var(--text-secondary);">Астана, ул. Кабанбай батыра 42</p>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin-top: 8px;">Пн-Вс: 9:00 - 21:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
             <div id="adminPage" class="hidden">
                 <div class="admin-sidebar">
                     <h3 style="margin-bottom: 24px; font-size: 18px;">Панель управления</h3>
@@ -1245,7 +1305,7 @@
                 </div>
                 
                 <div class="admin-content">
-                    <!-- Dashboard -->
+                    
                     <div id="adminDashboard">
                         <h2 style="margin-bottom: 32px;">Статистика</h2>
                         <div class="stats-grid">
@@ -1272,7 +1332,7 @@
                         </div>
                     </div>
 
-                    <!-- Products Management -->
+                    
                     <div id="adminProducts" class="hidden">
                         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
                             <h2>Управление товарами</h2>
@@ -1281,28 +1341,29 @@
                         <div id="adminProductsList"></div>
                     </div>
 
-                    <!-- Orders Management -->
+                    
                     <div id="adminOrders" class="hidden">
                         <h2 style="margin-bottom: 32px;">Управление заказами</h2>
                         <div id="adminOrdersList"></div>
                     </div>
 
-                    <!-- Add Product Form -->
+                    
                     <div id="adminAddProduct" class="hidden">
-                        <h2 style="margin-bottom: 32px;">Добавить новый товар</h2>
+                        <h2 style="margin-bottom: 32px;" id="addProductTitle">Добавить новый товар</h2>
                         <div style="background: white; padding: 32px; border-radius: 16px; border: 1px solid var(--border); max-width: 600px;">
                             <form id="addProductForm" onsubmit="handleAddProduct(event)">
+                                <input type="hidden" id="editProductId" name="productId">
                                 <div class="form-group">
                                     <label>Название товара</label>
-                                    <input type="text" name="name" required>
+                                    <input type="text" name="name" id="productName" required>
                                 </div>
                                 <div class="form-group">
                                     <label>Описание</label>
-                                    <textarea name="description" required></textarea>
+                                    <textarea name="description" id="productDescription" required></textarea>
                                 </div>
                                 <div class="form-group">
                                     <label>Категория</label>
-                                    <select name="category" required>
+                                    <select name="category" id="productCategory" required>
                                         <option value="pain">От боли</option>
                                         <option value="cold">От простуды</option>
                                         <option value="vitamins">Витамины</option>
@@ -1311,23 +1372,24 @@
                                 </div>
                                 <div class="form-group">
                                     <label>Цена (₸)</label>
-                                    <input type="number" name="price" required min="0">
+                                    <input type="number" name="price" id="productPrice" required min="0">
                                 </div>
                                 <div class="form-group">
                                     <label>Количество на складе</label>
-                                    <input type="number" name="stock" required min="0">
+                                    <input type="number" name="stock" id="productStock" required min="0">
                                 </div>
                                 <div class="form-group">
                                     <label>Иконка (emoji)</label>
-                                    <input type="text" name="icon" placeholder="💊">
+                                    <input type="text" name="icon" id="productIcon" placeholder="💊">
                                 </div>
                                 <div class="form-group">
                                     <label>
-                                        <input type="checkbox" name="prescription" style="width: auto; margin-right: 8px;">
+                                        <input type="checkbox" name="prescription" id="productPrescription" style="width: auto; margin-right: 8px;">
                                         Требуется рецепт
                                     </label>
                                 </div>
-                                <button type="submit" class="btn btn-primary">Добавить товар</button>
+                                <button type="submit" class="btn btn-primary" id="submitProductBtn">Добавить товар</button>
+                                <button type="button" class="btn btn-secondary" onclick="cancelEditProduct()" id="cancelEditBtn" style="display: none; margin-left: 12px;">Отмена</button>
                             </form>
                         </div>
                     </div>
@@ -1335,7 +1397,7 @@
             </div>
         </main>
 
-        <!-- Footer -->
+        
         <footer>
             <div class="container">
                 <div class="footer-content">
@@ -1379,10 +1441,10 @@
             </div>
         </footer>
 
-        <!-- AI Assistant Button -->
+        
         <button class="ai-assistant-btn" onclick="toggleAIChat()">🤖</button>
 
-        <!-- AI Chat -->
+        
         <div class="ai-chat" id="aiChat">
             <div class="ai-chat-header">
                 <h3>🤖 AI Консультант</h3>
@@ -1395,12 +1457,12 @@
                 </div>
             </div>
             <div class="ai-chat-input">
-                <input type="text" id="chatInput" placeholder="Опишите ваши симптомы...">
+                <input type="text" id="chatInput" placeholder="Опишите ваши симптомы..." onkeypress="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); }">
                 <button class="btn btn-primary" onclick="sendMessage()">Отправить</button>
             </div>
         </div>
 
-        <!-- Cart Modal -->
+        
         <div class="modal" id="cartModal">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1432,13 +1494,13 @@
     </div>
 
     <script>
-        const API_URL = 'http://localhost:3000/api';
+        const API_URL = 'http:
         let authToken = localStorage.getItem('authToken');
         let currentUser = null;
         let cart = [];
         let currentCategory = 'all';
 
-        // Initialize app
+        
         window.onload = async function() {
             if (authToken) {
                 try {
@@ -1456,7 +1518,7 @@
             }
         };
 
-        // Auth functions
+        
         function switchAuthTab(tab) {
             document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
             document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
@@ -1584,29 +1646,64 @@
             document.getElementById('authError').classList.remove('show');
         }
 
-        // Page navigation
+        
         function showPage(page) {
-            document.getElementById('homePage').classList.add('hidden');
-            document.getElementById('catalogPage').classList.add('hidden');
-            document.getElementById('adminPage').classList.add('hidden');
+            
+            const pages = ['homePage', 'catalogPage', 'adminPage', 'aboutPage', 'contactsPage'];
+            pages.forEach(pageId => {
+                const element = document.getElementById(pageId);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+            });
+            
             
             if (page === 'home') {
-                document.getElementById('homePage').classList.remove('hidden');
+                const homePage = document.getElementById('homePage');
+                if (homePage) {
+                    homePage.classList.remove('hidden');
+                }
             } else if (page === 'catalog') {
-                document.getElementById('catalogPage').classList.remove('hidden');
-                loadProducts();
-            } else if (page === 'admin' && currentUser.role === 'admin') {
-                document.getElementById('adminPage').classList.remove('hidden');
-                loadAdminStats();
+                const catalogPage = document.getElementById('catalogPage');
+                if (catalogPage) {
+                    catalogPage.classList.remove('hidden');
+                    loadProducts();
+                }
+            } else if (page === 'about') {
+                const aboutPage = document.getElementById('aboutPage');
+                if (aboutPage) {
+                    aboutPage.classList.remove('hidden');
+                }
+            } else if (page === 'contacts') {
+                const contactsPage = document.getElementById('contactsPage');
+                if (contactsPage) {
+                    contactsPage.classList.remove('hidden');
+                }
+            } else if (page === 'admin') {
+                if (currentUser && currentUser.role === 'admin') {
+                    const adminPage = document.getElementById('adminPage');
+                    if (adminPage) {
+                        adminPage.classList.remove('hidden');
+                        loadAdminStats();
+                    }
+                } else {
+                    showNotification('❌ Доступ запрещён. Требуются права администратора');
+                    showPage('home');
+                }
             }
         }
 
-        // Products
+        
+        let currentSearch = '';
+        
         async function loadProducts() {
             try {
                 const params = new URLSearchParams();
                 if (currentCategory !== 'all') {
                     params.append('category', currentCategory);
+                }
+                if (currentSearch) {
+                    params.append('search', currentSearch);
                 }
                 
                 const response = await fetch(`${API_URL}/products?${params}`);
@@ -1615,6 +1712,22 @@
                 displayProducts(products);
             } catch (error) {
                 console.error('Error loading products:', error);
+            }
+        }
+
+        function performSearch() {
+            const searchInput = document.getElementById('searchInput');
+            currentSearch = searchInput.value.trim();
+            if (currentSearch) {
+                showPage('catalog');
+            } else {
+                loadProducts();
+            }
+        }
+
+        function handleSearchKeyPress(event) {
+            if (event.key === 'Enter') {
+                performSearch();
             }
         }
 
@@ -1636,7 +1749,7 @@
                     <div class="product-meta">
                         <div class="product-price">${product.price} ₸</div>
                         <div class="product-actions">
-                            <button class="btn btn-primary" onclick="addToCart(${product.id})">
+                            <button class="btn btn-primary" onclick="addToCart('${product._id}')">
                                 В корзину
                             </button>
                         </div>
@@ -1648,14 +1761,23 @@
             if (catalogGrid) catalogGrid.innerHTML = productHTML;
         }
 
-        function filterCategory(category) {
+        function filterCategory(category, element) {
             currentCategory = category;
             document.querySelectorAll('.pill').forEach(pill => pill.classList.remove('active'));
-            event.target.classList.add('active');
+            if (element) {
+                element.classList.add('active');
+            } else {
+                
+                document.querySelectorAll('.pill').forEach(pill => {
+                    if (pill.textContent.includes(category === 'all' ? 'Все' : category === 'pain' ? 'От боли' : category === 'cold' ? 'От простуды' : category === 'vitamins' ? 'Витамины' : 'Первая помощь')) {
+                        pill.classList.add('active');
+                    }
+                });
+            }
             loadProducts();
         }
 
-        // Cart functions
+        
         async function addToCart(productId) {
             try {
                 await fetch(`${API_URL}/cart`, {
@@ -1689,8 +1811,10 @@
 
         function updateCartBadge() {
             const badge = document.getElementById('cartBadge');
-            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-            badge.textContent = totalItems;
+            if (badge) {
+                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
+                badge.textContent = totalItems || 0;
+            }
         }
 
         function openCart() {
@@ -1698,31 +1822,53 @@
             const cartItems = document.getElementById('cartItems');
             const cartSummary = document.getElementById('cartSummary');
             
-            if (cart.length === 0) {
+            if (!modal || !cartItems || !cartSummary) {
+                console.error('Cart elements not found');
+                return;
+            }
+            
+            if (!cart || cart.length === 0) {
                 cartItems.innerHTML = '<div style="text-align: center; padding: 60px 0; color: var(--text-secondary);">Корзина пуста</div>';
                 cartSummary.classList.add('hidden');
             } else {
-                cartItems.innerHTML = cart.map(item => `
-                    <div class="cart-item">
-                        <div class="cart-item-image">${item.product.icon}</div>
-                        <div class="cart-item-info">
-                            <h4>${item.product.name}</h4>
-                            <div class="cart-item-price">${item.product.price} ₸</div>
-                            <div class="quantity-control">
-                                <button class="quantity-btn" onclick="updateQuantity(${item.productId}, -1)">-</button>
-                                <span style="font-weight: 600;">${item.quantity}</span>
-                                <button class="quantity-btn" onclick="updateQuantity(${item.productId}, 1)">+</button>
-                                <button class="btn btn-secondary" style="margin-left: auto; padding: 8px 16px;" onclick="removeFromCart(${item.productId})">Удалить</button>
+                
+                const escapeHtml = (text) => {
+                    const div = document.createElement('div');
+                    div.textContent = text;
+                    return div.innerHTML;
+                };
+                
+                cartItems.innerHTML = cart.map(item => {
+                    const productId = item.productId?._id || item.productId || '';
+                    const icon = item.product?.icon || '💊';
+                    const name = escapeHtml(item.product?.name || 'Неизвестный товар');
+                    const price = item.product?.price || 0;
+                    const quantity = item.quantity || 0;
+                    
+                    return `
+                        <div class="cart-item">
+                            <div class="cart-item-image">${icon}</div>
+                            <div class="cart-item-info">
+                                <h4>${name}</h4>
+                                <div class="cart-item-price">${price} ₸</div>
+                                <div class="quantity-control">
+                                    <button class="quantity-btn" onclick="updateQuantity('${productId}', -1)">-</button>
+                                    <span style="font-weight: 600;">${quantity}</span>
+                                    <button class="quantity-btn" onclick="updateQuantity('${productId}', 1)">+</button>
+                                    <button class="btn btn-secondary" style="margin-left: auto; padding: 8px 16px;" onclick="removeFromCart('${productId}')">Удалить</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
                 
-                const subtotal = cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+                const subtotal = cart.reduce((sum, item) => sum + ((item.product?.price || 0) * (item.quantity || 0)), 0);
                 const total = subtotal + 500;
                 
-                document.getElementById('subtotal').textContent = subtotal + ' ₸';
-                document.getElementById('total').textContent = total + ' ₸';
+                const subtotalEl = document.getElementById('subtotal');
+                const totalEl = document.getElementById('total');
+                if (subtotalEl) subtotalEl.textContent = subtotal + ' ₸';
+                if (totalEl) totalEl.textContent = total + ' ₸';
                 cartSummary.classList.remove('hidden');
             }
             
@@ -1734,7 +1880,7 @@
         }
 
         async function updateQuantity(productId, change) {
-            const item = cart.find(i => i.productId === productId);
+            const item = cart.find(i => i.productId === productId || i.productId._id === productId || i.productId.toString() === productId.toString());
             if (!item) return;
             
             const newQuantity = item.quantity + change;
@@ -1745,7 +1891,8 @@
             }
             
             try {
-                await fetch(`${API_URL}/cart/${productId}`, {
+                const productIdStr = typeof productId === 'object' ? (productId._id || productId) : productId;
+                await fetch(`${API_URL}/cart/${productIdStr}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1758,12 +1905,14 @@
                 openCart();
             } catch (error) {
                 console.error('Error updating quantity:', error);
+                showNotification('❌ Ошибка при изменении количества');
             }
         }
 
         async function removeFromCart(productId) {
             try {
-                await fetch(`${API_URL}/cart/${productId}`, {
+                const productIdStr = typeof productId === 'object' ? (productId._id || productId) : productId;
+                await fetch(`${API_URL}/cart/${productIdStr}`, {
                     method: 'DELETE',
                     headers: { 'Authorization': `Bearer ${authToken}` }
                 });
@@ -1772,6 +1921,7 @@
                 openCart();
             } catch (error) {
                 console.error('Error removing from cart:', error);
+                showNotification('❌ Ошибка при удалении товара');
             }
         }
 
@@ -1798,7 +1948,7 @@
                 await loadCart();
                 updateCartBadge();
                 closeCart();
-                showNotification(`✅ Заказ оформлен! Номер заказа: #${order.id}`);
+                showNotification(`✅ Заказ оформлен! Номер заказа: #${order._id || order.id}`);
                 
                 if (currentUser.role === 'admin') {
                     await loadAdminStats();
@@ -1809,7 +1959,7 @@
             }
         }
 
-        // Admin functions
+        
         function showAdminSection(section) {
             document.getElementById('adminDashboard').classList.add('hidden');
             document.getElementById('adminProducts').classList.add('hidden');
@@ -1870,14 +2020,15 @@
                         <tbody>
                             ${products.map(p => `
                                 <tr>
-                                    <td>#${p.id}</td>
+                                    <td>#${p._id}</td>
                                     <td>${p.icon} ${p.name}</td>
                                     <td>${p.category}</td>
                                     <td>${p.price} ₸</td>
                                     <td>${p.stock}</td>
                                     <td>${p.prescription ? 'Да' : 'Нет'}</td>
                                     <td>
-                                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">Редактировать</button>
+                                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="editProduct('${p._id}')">Редактировать</button>
+                                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px; margin-left: 8px; background: var(--error); color: white;" onclick="deleteProduct('${p._id}')">Удалить</button>
                                     </td>
                                 </tr>
                             `).join('')}
@@ -1919,14 +2070,14 @@
                         <tbody>
                             ${orders.map(o => `
                                 <tr>
-                                    <td><strong>#${o.id}</strong></td>
+                                    <td><strong>#${o._id || o.id}</strong></td>
                                     <td>${o.userName || 'Неизвестно'}</td>
                                     <td>${new Date(o.createdAt).toLocaleString('ru-RU')}</td>
                                     <td>${o.items.length} шт.</td>
                                     <td>${o.total} ₸</td>
-                                    <td><span class="status-badge ${o.status}">${o.status === 'pending' ? 'В обработке' : 'Завершён'}</span></td>
+                                    <td><span class="status-badge ${o.status}">${o.status === 'pending' ? 'В обработке' : o.status === 'processing' ? 'Принято' : o.status === 'completed' ? 'Завершён' : 'Отменён'}</span></td>
                                     <td>
-                                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="changeOrderStatus(${o.id})">Изменить</button>
+                                        <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="changeOrderStatus('${o._id || o.id}')">Изменить</button>
                                     </td>
                                 </tr>
                             `).join('')}
@@ -1940,71 +2091,188 @@
 
         async function changeOrderStatus(orderId) {
             try {
+                
+                const orderResponse = await fetch(`${API_URL}/orders/${orderId}`, {
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                const order = await orderResponse.json();
+                
+                let newStatus = 'completed';
+                if (order.status === 'pending') {
+                    newStatus = 'processing';
+                } else if (order.status === 'processing') {
+                    newStatus = 'completed';
+                }
+                
                 await fetch(`${API_URL}/orders/${orderId}/status`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${authToken}`
                     },
-                    body: JSON.stringify({ status: 'completed' })
+                    body: JSON.stringify({ status: newStatus })
                 });
                 
                 await loadAdminOrders();
-                showNotification('Статус заказа изменён');
+                showNotification(`✅ Статус заказа изменён на "${newStatus === 'processing' ? 'Принято' : 'Завершён'}"`);
             } catch (error) {
                 console.error('Error changing order status:', error);
+                showNotification('❌ Ошибка при изменении статуса заказа');
+            }
+        }
+
+        async function editProduct(productId) {
+            try {
+                const response = await fetch(`${API_URL}/products/${productId}`);
+                const product = await response.json();
+                
+                
+                document.getElementById('editProductId').value = product._id || product.id;
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productDescription').value = product.description;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productStock').value = product.stock;
+                document.getElementById('productIcon').value = product.icon || '💊';
+                document.getElementById('productPrescription').checked = product.prescription || false;
+                
+                
+                document.getElementById('addProductTitle').textContent = 'Редактировать товар';
+                document.getElementById('submitProductBtn').textContent = 'Сохранить изменения';
+                document.getElementById('cancelEditBtn').style.display = 'inline-block';
+                
+                
+                showAdminSection('add-product');
+            } catch (error) {
+                console.error('Error loading product:', error);
+                showNotification('❌ Ошибка при загрузке товара');
+            }
+        }
+
+        function cancelEditProduct() {
+            
+            document.getElementById('addProductForm').reset();
+            document.getElementById('editProductId').value = '';
+            document.getElementById('addProductTitle').textContent = 'Добавить новый товар';
+            document.getElementById('submitProductBtn').textContent = 'Добавить товар';
+            document.getElementById('cancelEditBtn').style.display = 'none';
+        }
+
+        async function deleteProduct(productId) {
+            if (!confirm('Вы уверены, что хотите удалить этот товар?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_URL}/products/${productId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                
+                if (response.ok) {
+                    showNotification('✅ Товар успешно удалён');
+                    await loadAdminProducts();
+                } else {
+                    const data = await response.json();
+                    showNotification(`❌ Ошибка: ${data.error || 'Не удалось удалить товар'}`);
+                }
+            } catch (error) {
+                console.error('Error deleting product:', error);
+                showNotification('❌ Ошибка при удалении товара');
             }
         }
 
         async function handleAddProduct(event) {
             event.preventDefault();
             const formData = new FormData(event.target);
+            const productId = formData.get('productId');
+            const isEdit = !!productId;
+            
+            const productData = {
+                name: formData.get('name'),
+                description: formData.get('description'),
+                category: formData.get('category'),
+                price: parseInt(formData.get('price')),
+                stock: parseInt(formData.get('stock')),
+                icon: formData.get('icon') || '💊',
+                prescription: formData.get('prescription') === 'on'
+            };
             
             try {
-                const response = await fetch(`${API_URL}/products`, {
-                    method: 'POST',
+                const url = isEdit ? `${API_URL}/products/${productId}` : `${API_URL}/products`;
+                const method = isEdit ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method: method,
                     headers: {
                         'Content-Type': 'application/json',
                         'Authorization': `Bearer ${authToken}`
                     },
-                    body: JSON.stringify({
-                        name: formData.get('name'),
-                        description: formData.get('description'),
-                        category: formData.get('category'),
-                        price: parseInt(formData.get('price')),
-                        stock: parseInt(formData.get('stock')),
-                        icon: formData.get('icon') || '💊',
-                        prescription: formData.get('prescription') === 'on'
-                    })
+                    body: JSON.stringify(productData)
                 });
                 
                 if (response.ok) {
                     event.target.reset();
-                    showNotification('✅ Товар успешно добавлен!');
+                    cancelEditProduct(); 
+                    showNotification(isEdit ? '✅ Товар успешно обновлён!' : '✅ Товар успешно добавлен!');
+                    await loadAdminProducts();
                     showAdminSection('products');
+                } else {
+                    const data = await response.json();
+                    showNotification(`❌ Ошибка: ${data.error || 'Не удалось сохранить товар'}`);
                 }
             } catch (error) {
-                console.error('Error adding product:', error);
-                showNotification('❌ Ошибка при добавлении товара');
+                console.error('Error saving product:', error);
+                showNotification('❌ Ошибка при сохранении товара');
             }
         }
 
-        // AI Chat functions
+        
         function toggleAIChat() {
             const chat = document.getElementById('aiChat');
             chat.classList.toggle('active');
+            if (chat.classList.contains('active')) {
+                setTimeout(setupChatInput, 100);
+                
+                const chatInput = document.getElementById('chatInput');
+                if (chatInput) {
+                    chatInput.focus();
+                }
+            }
         }
 
         function openAIChat() {
-            document.getElementById('aiChat').classList.add('active');
+            const chat = document.getElementById('aiChat');
+            if (chat) {
+                chat.classList.add('active');
+                
+                setTimeout(() => {
+                    const chatInput = document.getElementById('chatInput');
+                    if (chatInput) {
+                        chatInput.focus();
+                    }
+                }, 100);
+            }
         }
 
         async function sendMessage() {
             const input = document.getElementById('chatInput');
             const messagesContainer = document.getElementById('chatMessages');
+            
+            if (!input || !messagesContainer) {
+                console.error('Chat elements not found');
+                return;
+            }
+            
             const message = input.value.trim();
             
             if (!message) return;
+            
+            if (!authToken) {
+                showNotification('❌ Требуется авторизация для использования AI');
+                return;
+            }
+            
             
             const userMsg = document.createElement('div');
             userMsg.className = 'message user';
@@ -2012,18 +2280,53 @@
             messagesContainer.appendChild(userMsg);
             
             input.value = '';
+            input.disabled = true; 
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            
-            setTimeout(async () => {
+
+            try {
+                const res = await fetch(`${API_URL}/ai/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await res.json();
+
                 const aiMsg = document.createElement('div');
                 aiMsg.className = 'message ai';
-                aiMsg.textContent = 'На основе ваших симптомов, я могу порекомендовать подходящие лекарства из нашего каталога. Рекомендую также проконсультироваться с врачом для точной диагностики.';
+
+                
+                if (!res.ok) {
+                    if (res.status === 401) {
+                        aiMsg.textContent = 'Ошибка авторизации. Пожалуйста, войдите снова.';
+                        logout();
+                    } else {
+                        aiMsg.textContent = `Ошибка: ${data.error || 'Неизвестная ошибка'}`;
+                    }
+                } else {
+                    
+                    aiMsg.textContent = data.response || data.message || data.reply || 'Нет ответа от AI сервера';
+                }
+
                 messagesContainer.appendChild(aiMsg);
                 messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }, 1000);
+            } catch (error) {
+                console.error('AI chat error:', error);
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message ai';
+                aiMsg.textContent = 'Ошибка подключения к AI серверу. Проверьте подключение к интернету.';
+                messagesContainer.appendChild(aiMsg);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            } finally {
+                input.disabled = false; 
+                input.focus(); 
+            }
         }
 
-        // Notification
+        
         function showNotification(message) {
             const notification = document.createElement('div');
             notification.style.cssText = `
@@ -2047,17 +2350,7 @@
             }, 3000);
         }
 
-        // Chat input enter key
-        document.addEventListener('DOMContentLoaded', function() {
-            const chatInput = document.getElementById('chatInput');
-            if (chatInput) {
-                chatInput.addEventListener('keypress', function(e) {
-                    if (e.key === 'Enter') {
-                        sendMessage();
-                    }
-                });
-            }
-        });
+        
     </script>
 </body>
 </html>

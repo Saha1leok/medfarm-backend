@@ -7,7 +7,7 @@ async function sendMessage() {
     input.value = "";
 
     try {
-        const res = await fetch(`${API_URL}/ai`, {
+        const res = await fetch(`${API_URL}/ai/chat`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -17,7 +17,12 @@ async function sendMessage() {
         });
 
         const data = await res.json();
-        appendMessage(data.reply || "Нет ответа", "ai");
+
+        if (!res.ok && data.error) {
+            appendMessage(`Ошибка: ${data.error}`, "ai");
+        } else {
+            appendMessage(data.reply || data.message || data.response || "Нет ответа", "ai");
+        }
 
     } catch {
         appendMessage("Ошибка AI сервера", "ai");

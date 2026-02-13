@@ -6,7 +6,6 @@ exports.getCart = async (req, res, next) => {
         let cart = await Cart.findOne({ userId: req.user.id }).populate('items.productId');
         
         if (!cart) {
-            // Create empty cart if doesn't exist
             cart = await Cart.create({ 
                 userId: req.user.id, 
                 items: [] 
@@ -14,7 +13,6 @@ exports.getCart = async (req, res, next) => {
             return res.json([]);
         }
 
-        // Filter out items where product no longer exists
         const validItems = cart.items.filter(item => item.productId != null);
         
         if (validItems.length !== cart.items.length) {

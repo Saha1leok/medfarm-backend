@@ -14,12 +14,10 @@ exports.getStats = async (req, res, next) => {
         const completedOrders = await Order.countDocuments({ status: 'completed' });
         const cancelledOrders = await Order.countDocuments({ status: 'cancelled' });
         
-        // Get low stock products
         const lowStockProducts = await Product.find({ stock: { $lt: 10 } })
             .select('name stock')
             .limit(10);
 
-        // Get recent orders
         const recentOrders = await Order.find()
             .populate('userId', 'name email')
             .sort({ createdAt: -1 })
